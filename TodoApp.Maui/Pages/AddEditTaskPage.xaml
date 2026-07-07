@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TodoApp.Maui.Pages.AddEditTaskPage"
+             xmlns:controls="clr-namespace:TodoApp.Maui.Controls"
+             Title="{Binding PageTitle}">
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="15">
+
+                <Label Text="Task Name" FontAttributes="Bold"/>
+                <Entry x:Name="txtTaskName" Placeholder="Enter task name"/>
+
+                <Label Text="Due Date" FontAttributes="Bold"/>
+                <DatePicker x:Name="dpDueDate"/>
+
+                <Label Text="Priority" FontAttributes="Bold"/>
+                <Picker x:Name="pkPriority">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>Low</x:String>
+                            <x:String>Medium</x:String>
+                            <x:String>High</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+
+                <HorizontalStackLayout Spacing="10">
+                    <Label Text="Mark as Done" VerticalOptions="Center"/>
+                    <CheckBox x:Name="chkDone"/>
+                </HorizontalStackLayout>
+
+                <Button x:Name="btnSave"
+                Text="Save"
+                Clicked="OnSaveClicked"
+                BackgroundColor="#4CAF50"
+                TextColor="White"
+                Margin="0,20,0,0"/>
+
+                <Button Text="Cancel"
+                Clicked="OnCancelClicked"
+                BackgroundColor="#E0E0E0"/>
+
+            </VerticalStackLayout>
+        </ScrollView>
+        <controls:ToastView x:Name="Toast"/>
+    </Grid>
+</ContentPage>

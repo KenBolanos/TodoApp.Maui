@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TodoApp.Maui.Pages.TaskListPage"
+             xmlns:controls="clr-namespace:TodoApp.Maui.Controls"
+             Title="My Tasks">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="10" RowSpacing="10">
+
+        <SearchBar Grid.Row="0"
+                   Placeholder="Search for a specific task"
+                   TextChanged="OnSearchChanged"/>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Tasks}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="10" ColumnDefinitions="Auto,*,Auto"
+                          RowDefinitions="Auto,Auto">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnTaskTapped"/>
+                        </Grid.GestureRecognizers>
+
+                        <Border Grid.Row="0" Grid.Column="0"
+                        WidthRequest="30" HeightRequest="30" Margin="0,0,10,0"
+                        Stroke="Gray"
+                        StrokeThickness="1">
+                          <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnToggleDone"/>
+                          </Border.GestureRecognizers>
+                          <Label Text="✓"
+                           IsVisible="{Binding Done}"
+                           TextColor="Green"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+                        </Border>
+
+                        <VerticalStackLayout Grid.Row="0" Grid.Column="1">
+                            <Label Text="{Binding TaskName}" FontAttributes="Bold"/>
+                            <Label Text="{Binding DueDate, StringFormat='Due: {0:yyyy-MM-dd}'}"
+                           FontSize="12"/>
+                                            <Label Text="{Binding Priority, StringFormat='Priority: {0}'}"
+                           FontSize="12"/>
+                                            <Label Text="{Binding DaysRemainingText}"
+                           TextColor="{Binding DaysRemainingColor}"
+                           FontSize="12"
+                           FontAttributes="Bold"/>
+                        </VerticalStackLayout>
+
+                        <Button Grid.Row="0" Grid.Column="2"
+                                Text="Delete"
+                                BackgroundColor="#FFEB3B"
+                                Clicked="OnDeleteTask"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="2"
+                Text="Add Task"
+                Clicked="OnAddTaskClicked"
+                BackgroundColor="#A5D6A7"/>
+        <controls:ToastView x:Name="Toast" Grid.RowSpan="3"/>
+    </Grid>
+</ContentPage>
